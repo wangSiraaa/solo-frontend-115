@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>核电多专业切片阅图端</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>核电厂房多专业切片阅图端</h1>
+          <p class="sub">安全壳 / 辅助厂房 / 常规岛 · 土建结构 · 核级管线 · 暖通仪控</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="backBtn" class="ghost" hidden>← 返回标高导航</button>
+        <span id="connDot" class="conn" title="后端连接状态"></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Start-page elevation navigation table (sole content before selection) -->
+      <section id="navPanel" class="nav-panel" aria-label="厂房标高导航">
+        <div class="panel-head">
+          <h2>厂房标高导航表</h2>
+          <p class="hint">选择标高区域后异步加载多专业合成切片包</p>
+        </div>
+        <div id="navTable" class="nav-table"></div>
+      </section>
+
+      <!-- Viewer -->
+      <section id="viewerPanel" class="viewer-panel" hidden>
+        <div class="toolbar">
+          <div class="area-title">
+            <h2 id="areaName">—</h2>
+            <span id="areaMeta" class="meta"></span>
+          </div>
+          <div class="layers" role="group" aria-label="专业图层显隐">
+            <label class="layer-toggle"><input type="checkbox" data-layer="civil" checked /><span class="sw"></span><span class="lbl">土建结构</span></label>
+            <label class="layer-toggle"><input type="checkbox" data-layer="piping" checked /><span class="sw"></span><span class="lbl">核级管线</span></label>
+            <label class="layer-toggle"><input type="checkbox" data-layer="hvac" checked /><span class="sw"></span><span class="lbl">暖通仪控</span></label>
+          </div>
+        </div>
+
+        <div class="stage">
+          <canvas id="canvas" width="768" height="512"></canvas>
+          <div id="stageMsg" class="stage-msg" hidden></div>
+        </div>
+
+        <div class="hud" aria-label="运行指标">
+          <div class="hud-item"><span class="k">区域</span><span id="hudArea" class="v">—</span></div>
+          <div class="hud-item"><span class="k">代次</span><span id="hudGen" class="v">0</span></div>
+          <div class="hud-item"><span class="k">解码位图</span><span id="hudPool" class="v">0</span><span class="cap">/ 36</span></div>
+          <div class="hud-item"><span class="k">离屏缓冲</span><span id="hudBuf" class="v">0</span><span class="cap">/ 7</span></div>
+          <div class="hud-item"><span class="k">首包</span><span id="hudBundle" class="v">0</span><span class="cap">KB</span></div>
+          <div class="hud-item"><span class="k">帧 p90</span><span id="hudP90" class="v">0</span><span class="cap">ms</span></div>
+          <div class="hud-item"><span class="k">丢弃过期</span><span id="hudStale" class="v">0</span></div>
+          <div class="hud-item"><span class="k">中止</span><span id="hudAbort" class="v">0</span></div>
+        </div>
+
+        <details class="diag">
+          <summary>诊断 / 缺陷复演</summary>
+          <div class="diag-body">
+            <div class="diag-row">
+              <span>渲染引擎</span>
+              <label><input type="radio" name="mode" value="safe" checked /> 修复版（中止 + 代次过滤 + 定容热池）</label>
+              <label><input type="radio" name="mode" value="legacy" /> 旧看图器（不截断 / 不清理）</label>
+            </div>
+            <div class="diag-row">
+              <span>跳区策略</span>
+              <label><input type="radio" name="strategy" value="hot-pool" checked /> 定容热池</label>
+              <label><input type="radio" name="strategy" value="destroy" /> 切即毁清</label>
+            </div>
+            <div class="diag-row">
+              <span>切片延迟</span>
+              <label>当前区 <input id="latencyMs" type="number" min="0" max="5000" value="0" style="width:5em" /> ms</label>
+              <button id="applyLatency" class="ghost small">应用</button>
+            </div>
+            <p class="diag-note">旧看图器模式下，慢切片会在切区后叠印到新区（反盖）；离屏位图只增不减。修复版中止在途请求、丢弃过期回调并按上限淘汰。</p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

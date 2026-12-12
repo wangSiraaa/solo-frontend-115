@@ -1,0 +1,15 @@
+# Runtime / tooling artefacts — must never be committed.
+node_modules/
+.cache/
+dist/
+build/
+*.log
+core
+core.*
+*.core
+.playwright/
+test-results/
+coverage/
+.DS_Store
+*.tmp
+*.pid

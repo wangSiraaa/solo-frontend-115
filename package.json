@@ -1,0 +1,22 @@
+{
+  "name": "npp-multidiscipline-slice-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted nuclear plant multi-discipline elevation slice viewer + construction sign-off backend",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node test/run-all.mjs",
+    "test:backend": "node --test test/backend.test.mjs",
+    "test:browser": "node test/browser.test.mjs",
+    "setup:browser": "node scripts/setup-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
